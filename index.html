@@ -6830,47 +6830,49 @@ input:focus, select:focus, textarea:focus {
       return 'demo' + idCounter.toString(36) + Math.random().toString(36).slice(2, 7);
     }
 
-    // ===== CURRENT MONTH TRANSACTIONS =====
-    const currentTxns = [
-      // Income
-      { type: 'income', amount: 4200, category: catByName['Salary'], date: `${currentMonth}-01`, description: 'Salary' },
-      { type: 'income', amount: 850, category: catByName['Freelance'], date: `${currentMonth}-10`, description: 'Freelance project' },
-      // Expenses
-      { type: 'expense', amount: 1500, category: catByName['Housing'], date: `${currentMonth}-01`, description: 'Rent' },
-      { type: 'expense', amount: 127, category: catByName['Groceries'], date: `${currentMonth}-03`, description: 'Groceries' },
-      { type: 'expense', amount: 98, category: catByName['Groceries'], date: `${currentMonth}-08`, description: 'Groceries' },
-      { type: 'expense', amount: 156, category: catByName['Groceries'], date: `${currentMonth}-14`, description: 'Groceries' },
-      { type: 'expense', amount: 48, category: catByName['Transportation'], date: `${currentMonth}-02`, description: 'Gas' },
-      { type: 'expense', amount: 145, category: catByName['Insurance'], date: `${currentMonth}-05`, description: 'Car Insurance' },
-      { type: 'expense', amount: 132, category: catByName['Utilities'], date: `${currentMonth}-07`, description: 'Electric Bill' },
-      { type: 'expense', amount: 45, category: catByName['Utilities'], date: `${currentMonth}-07`, description: 'Water' },
-      { type: 'expense', amount: 28, category: catByName['Subscriptions'], date: `${currentMonth}-01`, description: 'Netflix + Spotify' },
-      { type: 'expense', amount: 35, category: catByName['Entertainment'], date: `${currentMonth}-01`, description: 'Gym Membership' },
-      { type: 'expense', amount: 67, category: catByName['Dining Out'], date: `${currentMonth}-06`, description: 'Dining Out' },
-      { type: 'expense', amount: 42, category: catByName['Dining Out'], date: `${currentMonth}-12`, description: 'Dining Out' },
-      { type: 'expense', amount: 30, category: catByName['Healthcare'], date: `${currentMonth}-09`, description: 'Doctor Visit' },
-      { type: 'expense', amount: 35, category: catByName['Personal Care'], date: `${currentMonth}-11`, description: 'Haircut' },
-      { type: 'expense', amount: 89, category: catByName['Clothing'], date: `${currentMonth}-13`, description: 'Target Run' },
+    // ===== TRANSACTIONS: seven months of everyday income and spending =====
+    // Same months as the savings deposits below, so yearly reports stay in proportion.
+    // Nothing is ever dated after today; this month only shows what has happened so far.
+    const todayStr = `${currentMonth}-${String(now.getDate()).padStart(2, '0')}`;
+    // [day, type, category, description, amounts for 5,4,3,2,1 months ago and this month (0 = none that month)]
+    const monthlyPlan = [
+      [1,  'income',  'Salary',         'Salary',              [4200, 4200, 4200, 4200, 4200, 4200, 4200]],
+      [10, 'income',  'Freelance',      'Freelance project',   [500, 450, 0, 700, 0, 600, 850]],
+      [1,  'expense', 'Housing',        'Rent',                [1500, 1500, 1500, 1500, 1500, 1500, 1500]],
+      [1,  'expense', 'Subscriptions',  'Netflix + Spotify',   [27.98, 27.98, 27.98, 27.98, 27.98, 27.98, 27.98]],
+      [1,  'expense', 'Entertainment',  'Gym Membership',      [35, 35, 35, 35, 35, 35, 35]],
+      [2,  'expense', 'Transportation', 'Gas',                 [49, 52, 47, 55, 49, 51, 48]],
+      [3,  'expense', 'Groceries',      'Groceries',           [121, 134, 118, 142, 126, 140, 127]],
+      [5,  'expense', 'Insurance',      'Car Insurance',       [145, 145, 145, 145, 145, 145, 145]],
+      [6,  'expense', 'Dining Out',     'Dining Out',          [52, 58, 44, 71, 39, 75, 67]],
+      [7,  'expense', 'Utilities',      'Electric Bill',       [164, 158, 171, 149, 118, 100, 132]],
+      [7,  'expense', 'Utilities',      'Water',               [44, 45, 48, 46, 44, 45, 45]],
+      [9,  'expense', 'Healthcare',     'Doctor Visit',        [0, 0, 30, 0, 0, 45, 30]],
+      [10, 'expense', 'Groceries',      'Groceries',           [109, 102, 131, 96, 115, 130, 98]],
+      [11, 'expense', 'Personal Care',  'Haircut',             [0, 35, 0, 35, 0, 35, 35]],
+      [13, 'expense', 'Clothing',       'Target Run',          [76, 0, 64, 0, 112, 0, 89]],
+      [15, 'expense', 'Utilities',      'Internet',            [65, 65, 65, 65, 65, 65, 65]],
+      [17, 'expense', 'Groceries',      'Groceries',           [133, 149, 122, 138, 151, 140, 156]],
+      [20, 'expense', 'Transportation', 'Gas',                 [51, 46, 53, 44, 50, 0, 0]],
+      [20, 'expense', 'Transportation', 'Car maintenance',     [0, 0, 0, 89, 0, 50, 0]],
+      [22, 'expense', 'Dining Out',     'Dining Out',          [57, 61, 48, 55, 72, 50, 42]],
+      [26, 'expense', 'Gifts',          'Birthday gift',       [0, 0, 40, 0, 0, 0, 0]],
     ];
-
-    // ===== PREVIOUS MONTH TRANSACTIONS =====
-    const prevTxns = [
-      { type: 'income', amount: 4200, category: catByName['Salary'], date: `${prevMonth}-01`, description: 'Salary' },
-      { type: 'income', amount: 600, category: catByName['Freelance'], date: `${prevMonth}-15`, description: 'Freelance project' },
-      { type: 'expense', amount: 1500, category: catByName['Housing'], date: `${prevMonth}-01`, description: 'Rent' },
-      { type: 'expense', amount: 140, category: catByName['Groceries'], date: `${prevMonth}-03`, description: 'Groceries' },
-      { type: 'expense', amount: 130, category: catByName['Groceries'], date: `${prevMonth}-10`, description: 'Groceries' },
-      { type: 'expense', amount: 140, category: catByName['Groceries'], date: `${prevMonth}-17`, description: 'Groceries' },
-      { type: 'expense', amount: 100, category: catByName['Utilities'], date: `${prevMonth}-07`, description: 'Electric Bill' },
-      { type: 'expense', amount: 65, category: catByName['Utilities'], date: `${prevMonth}-15`, description: 'Internet' },
-      { type: 'expense', amount: 130, category: catByName['Transportation'], date: `${prevMonth}-02`, description: 'Gas' },
-      { type: 'expense', amount: 50, category: catByName['Transportation'], date: `${prevMonth}-20`, description: 'Car maintenance' },
-      { type: 'expense', amount: 75, category: catByName['Dining Out'], date: `${prevMonth}-08`, description: 'Dining Out' },
-      { type: 'expense', amount: 50, category: catByName['Dining Out'], date: `${prevMonth}-22`, description: 'Dining Out' },
-    ];
+    const demoTxns = [];
+    for (let i = 6; i >= 0; i--) {
+      const md = new Date(Y, now.getMonth() - i, 1);
+      const ym = `${md.getFullYear()}-${String(md.getMonth() + 1).padStart(2, '0')}`;
+      const col = 6 - i;
+      for (const [day, type, catName, description, amounts] of monthlyPlan) {
+        const amount = amounts[col];
+        const date = `${ym}-${String(day).padStart(2, '0')}`;
+        if (!amount || date > todayStr) continue;
+        demoTxns.push({ type, amount, category: catByName[catName], date, description });
+      }
+    }
 
     // Save all transactions
-    for (const t of [...currentTxns, ...prevTxns]) {
+    for (const t of demoTxns) {
       await dbPut('transactions', {
         id: demoId(),
         amount: t.amount,
@@ -6929,12 +6931,14 @@ input:focus, select:focus, textarea:focus {
         createdAt: Date.now()
       });
       // Create bill payment record for current month
-      const paidDate = bill.paid ? `${currentMonth}-${String(bill.dueDay).padStart(2, '0')}` : null;
+      // Only bills whose due day has already come this month are marked paid
+      const isPaid = bill.dueDay <= now.getDate();
+      const paidDate = isPaid ? `${currentMonth}-${String(bill.dueDay).padStart(2, '0')}` : null;
       await dbPut('billPayments', {
         id: demoId(),
         billId: billId,
         month: currentMonth,
-        paid: bill.paid,
+        paid: isPaid,
         paidDate: paidDate
       });
     }
