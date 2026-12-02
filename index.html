@@ -89,6 +89,18 @@ var DS = (function () {
   text-decoration: none;
   font-family: inherit;
 }
+.demo-banner-buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.demo-banner-price {
+  font-size: 0.78rem;
+  opacity: 0.92;
+  white-space: nowrap;
+}
 .demo-banner-btn:hover {
   background: #f3e8ff;
   transform: scale(1.03);
@@ -115,6 +127,9 @@ body {
   .demo-banner-btn {
     font-size: 0.75rem;
     padding: 5px 14px;
+  }
+  .demo-banner-price {
+    font-size: 0.72rem;
   }
 }
 
@@ -2520,7 +2535,10 @@ input:focus, select:focus, textarea:focus {
 <!-- DEMO BANNER -->
 <div class="demo-banner">
   <span class="demo-banner-text">&#9733; DEMO VERSION &mdash; features are fully interactive but data resets on refresh</span>
-  <a class="demo-banner-btn" href="https://cleartrackapps.com/go/budget-tracker/" target="_blank" rel="noopener">Get the Full Version &rarr;</a>
+  <span class="demo-banner-buy">
+    <a class="demo-banner-btn" href="https://cleartrackapps.com/go/budget-tracker/" target="_blank" rel="noopener">Get the Full Version &rarr;</a>
+    <span class="demo-banner-price">$29.99 one-time, plus VAT in the UK &amp; EU</span>
+  </span>
 </div>
 <script>
 (function(){var b=document.querySelector('.demo-banner');if(!b)return;function f(){document.documentElement.style.setProperty('--demo-banner-h',b.offsetHeight+'px');}f();window.addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(b);})();
