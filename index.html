@@ -59,7 +59,7 @@ var DS = (function () {
   left: 0;
   right: 0;
   z-index: 9999;
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  background: linear-gradient(135deg, #5e7c73, #4f6b63);
   color: #fff;
   display: flex;
   align-items: center;
@@ -69,7 +69,7 @@ var DS = (function () {
   font-size: 0.88rem;
   font-weight: 500;
   min-height: 40px;
-  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+  box-shadow: 0 2px 8px rgba(78, 107, 99, 0.3);
 }
 .demo-banner-text {
   text-align: center;
@@ -77,7 +77,7 @@ var DS = (function () {
 .demo-banner-btn {
   display: inline-block;
   background: #fff;
-  color: #7c3aed;
+  color: #4f6b63;
   border: none;
   padding: 6px 16px;
   border-radius: 6px;
@@ -101,8 +101,15 @@ var DS = (function () {
   opacity: 0.92;
   white-space: nowrap;
 }
+.demo-banner-get {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.76rem;
+  opacity: 0.92;
+}
+.demo-banner-get .nw { white-space: nowrap; }
 .demo-banner-btn:hover {
-  background: #f3e8ff;
+  background: #eef3f1;
   transform: scale(1.03);
   text-decoration: none;
 }
@@ -137,6 +144,10 @@ body .modal-overlay .modal {
   }
   .demo-banner-price {
     font-size: 0.72rem;
+  }
+  .demo-banner-get {
+    font-size: 0.68rem;
+    margin-top: -2px;
   }
 }
 
@@ -2545,6 +2556,7 @@ input:focus, select:focus, textarea:focus {
   <span class="demo-banner-buy">
     <a class="demo-banner-btn" href="https://cleartrackapps.com/go/budget-tracker/" target="_blank" rel="noopener">Get the Full Version &rarr;</a>
     <span class="demo-banner-price">$29.99 one-time, plus VAT in the UK &amp; EU</span>
+    <span class="demo-banner-get"><span class="nw">You get: full app on up to 3 devices</span> &middot; <span class="nw">key by email</span> &middot; <span class="nw">no monthly fee</span></span>
   </span>
 </div>
 <script>
