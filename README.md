@@ -11,4 +11,6 @@ Public demo of Budget Tracker with sample data. Data resets on refresh.
 
 ## Release
 
+When a change mirrors an app release, set the "Version" label on the Settings page (`settings-about-version` in `index.html`) to the app's version number.
+
 Push to `master`. GitHub Pages deploys it.
