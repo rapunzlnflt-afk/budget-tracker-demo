@@ -3842,6 +3842,7 @@ input:focus, select:focus, textarea:focus {
     { name: 'Bonus', color: '#f59e0b', icon: 'bonus', isDefault: true, order: 102, type: 'income' },
     { name: 'Interest', color: '#06b6d4', icon: 'interest', isDefault: true, order: 103, type: 'income' },
     { name: 'Gifts Received', color: '#ec4899', icon: 'gift-received', isDefault: true, order: 104, type: 'income' },
+    { name: 'Reimbursement', color: '#84cc16', icon: 'reimbursement', isDefault: false, order: 104.5, type: 'income' },
     { name: 'Other Income', color: '#9ca3af', icon: 'other-income', isDefault: true, order: 105, type: 'income' }
   ];
 
@@ -4721,6 +4722,7 @@ input:focus, select:focus, textarea:focus {
   let importRows = [];
   let importCategories = [];
   const IMPORT_CATEGORY_KEYWORDS = {
+    'Reimbursement': ['reimb'],
     'Groceries': ['grocery','groceries','kroger','walmart','target','aldi','costco','trader joe','heb','h-e-b','whole foods','market','brookshire','tom thumb','sams club'],
     'Dining Out': ['restaurant','starbucks','mcdonald','chick-fil-a','taco','pizza','burger','doordash','uber eats','grubhub','coffee','dining'],
     'Transportation': ['gas','fuel','shell','chevron','exxon','valero','bp','uber','lyft','parking','toll','auto','car wash','quiktrip','buc-ee','racetrac','7-eleven'],
@@ -4733,7 +4735,7 @@ input:focus, select:focus, textarea:focus {
     'Entertainment': ['movie','cinema','ticket','game','steam','amc','regal'],
     'Salary': ['payroll','salary','direct deposit','paycheck'],
     'Interest': ['interest paid','interest credit'],
-    'Other Income': ['deposit','refund','reimbursement']
+    'Other Income': ['deposit','refund']
   };
 
   function openImportModal() {
